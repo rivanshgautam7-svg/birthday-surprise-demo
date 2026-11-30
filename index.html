@@ -4,392 +4,186 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100b19">
-<title>Birthday Magic | WEBNIX</title>
-
+<title>Happy Birthday Mamma ❤️</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- background:#100b19;color:#fff7ed;
- font-family:Georgia,serif;overflow-x:hidden;
-}
-:root{--gold:#e8c78b;--pink:#d89aaa;--muted:#c8bacb}
-nav{
- padding:24px 7%;display:flex;justify-content:space-between;
- align-items:center;border-bottom:1px solid #ffffff18;
-}
-.logo{color:var(--gold);letter-spacing:4px;font:bold 15px Arial}
-.nav-text{font:10px Arial;letter-spacing:2px;color:var(--muted)}
-.hero{
- min-height:90vh;display:flex;align-items:center;
- justify-content:center;text-align:center;padding:50px 20px;
- position:relative;
- background:radial-gradient(ellipse,#49283f 0%,#100b19 70%);
-}
-.hero-content{max-width:850px;position:relative;z-index:2}
-.eyebrow{color:var(--gold);letter-spacing:5px;font:11px Arial}
-h1{font-size:clamp(50px,9vw,105px);font-weight:400;margin:30px 0;line-height:1}
-h1 em{color:var(--gold)}
-.subtitle{color:var(--muted);font-size:18px;line-height:1.8;max-width:600px;margin:auto}
-button{
- padding:15px 25px;border:1px solid var(--gold);
- background:linear-gradient(120deg,#e8c78b,#b88b50);
- color:#1b1020;cursor:pointer;font-weight:bold;
- letter-spacing:1px;transition:.3s;margin:10px 5px;
-}
-button:hover{transform:translateY(-4px);box-shadow:0 10px 30px #e8c78b40}
-.outline{background:transparent;color:var(--gold)}
-section{padding:90px 7%;max-width:1150px;margin:auto}
-.heading{text-align:center;margin-bottom:45px}
-.heading small{color:var(--gold);letter-spacing:4px;font:11px Arial}
-.heading h2{font-size:clamp(32px,5vw,55px);font-weight:400;margin-top:15px}
-.heading p{color:var(--muted);margin-top:15px;line-height:1.7}
-.countdown{
- display:grid;grid-template-columns:repeat(4,1fr);
- gap:15px;max-width:700px;margin:35px auto;
-}
-.time-box{
- background:linear-gradient(145deg,#302035,#191020);
- border:1px solid #e8c78b45;padding:25px 8px;text-align:center;
-}
-.time-box strong{display:block;font-size:clamp(30px,6vw,50px);color:var(--gold)}
-.time-box span{font:10px Arial;letter-spacing:2px;color:var(--muted)}
-#timer-message{text-align:center;color:var(--pink);font-size:19px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{
- background:linear-gradient(145deg,#2a1b30,#191020);
- border:1px solid #e8c78b35;padding:30px 25px;
-}
-.card span{color:var(--gold);font:11px Arial;letter-spacing:3px}
-.card h3{font-size:24px;font-weight:400;margin:20px 0}
-.card p{color:var(--muted);line-height:1.7;font-size:14px}
-.cake-area{
- text-align:center;background:linear-gradient(140deg,#2b1c30,#17101e);
- border:1px solid #e8c78b45;padding:55px 15px;
-}
-.cake{position:relative;width:190px;height:145px;margin:35px auto 25px}
-.cake-base{
- position:absolute;bottom:0;width:190px;height:80px;
- border-radius:12px 12px 20px 20px;
- background:linear-gradient(90deg,#a45b78,#f0b9c5,#a45b78);
-}
-.cake-top{
- position:absolute;bottom:65px;width:190px;height:35px;
- border-radius:50%;background:#f8d9d9;
-}
-.candle{
- position:absolute;bottom:95px;left:88px;
- width:13px;height:45px;background:repeating-linear-gradient(45deg,white 0 5px,#d89aaa 5px 10px);
- z-index:3;
-}
-.flame{
- position:absolute;top:-23px;left:0;width:14px;height:22px;
- background:#ffc65e;border-radius:50% 50% 50% 0;
- transform:rotate(-45deg);box-shadow:0 0 25px orange;
- animation:flicker .5s infinite alternate;
-}
-@keyframes flicker{to{transform:rotate(-40deg) scale(.8)}}
-.flame.off{display:none}
-.wish-result{color:var(--gold);margin-top:20px;min-height:25px}
-.random-box{
- background:#24182b;border:1px solid #e8c78b45;
- padding:40px 20px;text-align:center;
-}
-.random-message{font-size:23px;color:var(--gold);min-height:70px;line-height:1.6}
-footer{
- text-align:center;padding:35px 15px;border-top:1px solid #ffffff20;
- color:var(--muted);font:11px Arial;letter-spacing:2px;
-}
-footer strong{color:var(--gold)}
-.modal{
- display:none;position:fixed;inset:0;z-index:10;
- background:#08050dee;align-items:center;justify-content:center;padding:20px;
-}
-.modal.show{display:flex}
-.modal-box{
- max-width:500px;width:100%;padding:45px 25px;
- background:#211629;border:1px solid var(--gold);text-align:center;
-}
-.modal-box h2{color:var(--gold);font-size:38px;font-weight:400;margin:20px}
-.modal-box p{color:var(--muted);line-height:1.8}
-.confetti{
- position:fixed;top:-15px;width:9px;height:13px;
- z-index:20;pointer-events:none;animation:fall 3s linear forwards;
-}
-@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
-@media(max-width:700px){
- .cards{grid-template-columns:1fr}
- .countdown{gap:7px}
- .time-box{padding:20px 3px}
- .nav-text{font-size:8px}
- section{padding:70px 20px}
-}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#f5cc83;--pink:#f3a9bd;--cream:#fff5e9}
+body{font-family:Georgia,serif;background:radial-gradient(circle at top,#492b45,#160f20 65%);color:var(--cream);text-align:center;overflow-x:hidden}
+section{padding:75px 18px;max-width:1000px;margin:auto}
+h1{font-size:clamp(2.5rem,8vw,5rem);color:var(--gold);margin:20px 0}
+h2{font-size:clamp(1.8rem,5vw,3rem);color:var(--gold);margin-bottom:22px}
+p{line-height:1.8;font-size:1.08rem}
+button{border:0;border-radius:30px;padding:13px 25px;background:var(--gold);color:#29182a;font-size:1rem;font-weight:bold;cursor:pointer;margin:8px;transition:.25s}
+button:hover{transform:scale(1.06);background:#ffe2ac}
+.hero{min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.hero p{max-width:600px}
+.eyebrow{letter-spacing:5px;color:var(--pink);text-transform:uppercase}
+.card{background:#ffffff10;border:1px solid #f5cc8350;border-radius:24px;padding:30px;margin:25px auto;max-width:700px;box-shadow:0 15px 50px #0004}
+.countdown{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:25px}
+.time{background:#ffffff12;border:1px solid #f5cc8350;padding:15px;border-radius:16px;min-width:75px}
+.time strong{display:block;font-size:2rem;color:var(--gold)}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:25px}
+.photo{height:230px;border:2px solid #f5cc8370;border-radius:18px;overflow:hidden;background:#ffffff12;cursor:pointer;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo span{position:absolute;inset:auto 0 0;background:#160f20bb;padding:9px}
+audio{width:min(100%,450px);margin:20px auto}
+.question{font-size:1.5rem;margin:25px}
+#answer{min-height:40px;color:var(--gold);margin-top:15px}
+.cake{font-size:100px;margin:20px}
+.letter{white-space:pre-line}
+footer{padding:35px;color:#d9b9c6}
+#lightbox{display:none;position:fixed;inset:0;background:#08050ded;z-index:10;align-items:center;justify-content:center;padding:20px}
+#lightbox img{max-width:95%;max-height:80vh;object-fit:contain;border-radius:15px}
+#lightbox button{position:absolute;top:15px;right:15px}
+.spark{position:fixed;top:-20px;pointer-events:none;z-index:5;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(700deg);opacity:0}}
+@media(max-width:550px){.gallery{grid-template-columns:1fr}.photo{height:250px}section{padding:55px 16px}}
 </style>
 </head>
-
 <body>
 
-<nav>
- <div class="logo">WEBNIX ✦</div>
- <div class="nav-text">LUXURY BIRTHDAY EXPERIENCE</div>
-</nav>
-
-<header class="hero">
- <div class="hero-content">
-  <div class="eyebrow">✦ A SPECIAL DAY IS COMING ✦</div>
-  <h1>Make a Wish.<br><em>Feel the Magic.</em></h1>
-  <p class="subtitle">
-   A beautiful celebration of life, happiness and unforgettable memories.
-   Something special is waiting for you.
-  </p>
-  <br>
-  <button onclick="openSurprise()">OPEN YOUR SURPRISE ✨</button>
-  <button class="outline" onclick="toggleMusic()" id="musicBtn">♫ PLAY MUSIC</button>
- </div>
-</header>
-
-<section id="countdown">
- <div class="heading">
-  <small>THE BIG DAY</small>
-  <h2>Counting Every Moment</h2>
-  <p>Every second brings us closer to the celebration.</p>
- </div>
-
- <div class="countdown">
-  <div class="time-box"><strong id="days">00</strong><span>DAYS</span></div>
-  <div class="time-box"><strong id="hours">00</strong><span>HOURS</span></div>
-  <div class="time-box"><strong id="minutes">00</strong><span>MINUTES</span></div>
-  <div class="time-box"><strong id="seconds">00</strong><span>SECONDS</span></div>
- </div>
- <p id="timer-message">Waiting for 15 December 2026 ✨</p>
+<section class="hero">
+<div class="eyebrow">A day made just for you</div>
+<h1>Happy Birthday<br>Mamma ❤️</h1>
+<p>To the most special person in my life. Today is all about celebrating you, your love and every beautiful memory.</p>
+<div class="countdown" id="countdown">
+<div class="time"><strong id="days">00</strong>Days</div>
+<div class="time"><strong id="hours">00</strong>Hours</div>
+<div class="time"><strong id="minutes">00</strong>Minutes</div>
+<div class="time"><strong id="seconds">00</strong>Seconds</div>
+</div>
+<p id="countdownMessage">Counting every moment until your special day ✨</p>
+<button onclick="document.getElementById('surprise').scrollIntoView({behavior:'smooth'})">Open Your Surprise 💝</button>
 </section>
 
 <section>
- <div class="heading">
-  <small>A LITTLE SOMETHING</small>
-  <h2>Wishes From The Heart</h2>
-  <p>Three beautiful wishes for your special celebration.</p>
- </div>
- <div class="cards">
-  <div class="card">
-   <span>01 ✦ HAPPINESS</span>
-   <h3>Endless Smiles</h3>
-   <p>May your days be filled with laughter, happiness and beautiful surprises.</p>
-  </div>
-  <div class="card">
-   <span>02 ✦ SUCCESS</span>
-   <h3>Big Dreams</h3>
-   <p>May every dream you chase bring you closer to your brightest future.</p>
-  </div>
-  <div class="card">
-   <span>03 ✦ MEMORIES</span>
-   <h3>Beautiful Moments</h3>
-   <p>May you create memories that make you smile for years to come.</p>
-  </div>
- </div>
+<h2>A Little Music for You 🎵</h2>
+<div class="card">
+<p>Press play and enjoy your special birthday music.</p>
+<audio id="music" controls loop preload="metadata">
+<source src="assets/music.mp3" type="audio/mpeg">
+Your browser does not support audio.
+</audio>
+</div>
 </section>
 
 <section>
- <div class="heading">
-  <small>THE BIRTHDAY TRADITION</small>
-  <h2>Make A Birthday Wish</h2>
-  <p>Take a moment, close your eyes and make a wish.</p>
- </div>
- <div class="cake-area">
-  <div class="cake" onclick="blowCandles()">
-   <div class="candle"><div class="flame" id="flame"></div></div>
-   <div class="cake-top"></div>
-   <div class="cake-base"></div>
-  </div>
-  <h3>One candle. A thousand possibilities.</h3>
-  <button onclick="blowCandles()">BLOW OUT THE CANDLE ✨</button>
-  <p class="wish-result" id="wishResult"></p>
- </div>
+<h2>Our Beautiful Memories 📸</h2>
+<p>A few special moments, saved forever.</p>
+<div class="gallery">
+<div class="photo" onclick="showPhoto(0)"><img src="assets/photo1.jpg" alt="Memory 1" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<span>📷 Add Photo 1</span>')"></div>
+<div class="photo" onclick="showPhoto(1)"><img src="assets/photo2.jpg" alt="Memory 2" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<span>📷 Add Photo 2</span>')"></div>
+<div class="photo" onclick="showPhoto(2)"><img src="assets/photo3.jpg" alt="Memory 3" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<span>📷 Add Photo 3</span>')"></div>
+<div class="photo" onclick="showPhoto(3)"><img src="assets/photo4.jpg" alt="Memory 4" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<span>📷 Add Photo 4</span>')"></div>
+</div>
 </section>
 
-<section>
- <div class="heading">
-  <small>JUST FOR YOU</small>
-  <h2>Your Random Surprise</h2>
-  <p>Every click brings a different birthday message.</p>
- </div>
- <div class="random-box">
-  <div class="random-message" id="randomMessage">
-   Your next surprise is waiting...
-  </div>
-  <button onclick="randomWish()">GENERATE A WISH ✦</button>
- </div>
-</section>
-
-<section>
- <div class="random-box">
-  <div class="heading">
-   <small>ONE LAST SURPRISE</small>
-   <h2>Your Birthday Letter</h2>
-  </div>
-  <p style="color:var(--muted);line-height:1.8">
-   Some days are special because of the people who make them memorable.
-   Today is your reminder that you deserve happiness, love, success
-   and countless reasons to smile.
-  </p>
-  <br>
-  <button onclick="openSurprise()">OPEN YOUR LETTER 💌</button>
- </div>
-</section>
-
-<footer>
- CREATED WITH ✦ BY <strong>WEBNIX</strong><br><br>
- YOUR MOMENTS, OUR MAGIC.
-</footer>
-
-<div class="modal" id="modal">
- <div class="modal-box">
-  <div style="color:var(--gold);letter-spacing:4px">A SPECIAL MESSAGE</div>
-  <h2>HAPPY BIRTHDAY! 🎂</h2>
-  <p>
-   May this new chapter of your life be full of happiness,
-   unforgettable adventures, wonderful friendships and dreams
-   that become reality.
-  </p>
-  <br>
-  <p style="color:var(--gold)">You deserve all the beautiful things in life. ♡</p>
-  <button onclick="closeSurprise()">CONTINUE CELEBRATING</button>
- </div>
+<div id="lightbox" onclick="closePhoto()">
+<button onclick="closePhoto()">✕ Close</button>
+<img id="largePhoto" src="" alt="Enlarged memory" onclick="event.stopPropagation()">
 </div>
 
+<section id="surprise">
+<h2>One Little Question 💗</h2>
+<div class="card">
+<p class="question">Mamma, do you love your Rivansh?</p>
+<button onclick="answerYes()">YES ❤️</button>
+<button id="noButton" onclick="moveNo()">NO 🙈</button>
+<p id="answer"></p>
+</div>
+</section>
+
+<section>
+<h2>Make a Wish 🎂</h2>
+<div class="card">
+<div class="cake">🎂</div>
+<p>Three little candles, a million wishes for you.</p>
+<button onclick="makeWish()">Blow the Candles ✨</button>
+<p id="wishMessage"></p>
+</div>
+</section>
+
+<section>
+<h2>A Surprise Letter 💌</h2>
+<div class="card">
+<p class="letter" id="letter">Dear Mamma,
+
+Thank you for every little thing you do, for your endless love, your care and your support.
+
+You make life more beautiful just by being in it. I hope your birthday brings you as much happiness as you bring to everyone around you.
+
+You deserve all the love in the world.
+
+Happy Birthday, Mamma! ❤️
+
+With lots of love,
+Your Rivansh</p>
+</div>
+</section>
+
+<footer>Made with endless love ❤️ For Mamma</footer>
+
 <script>
-// COUNTDOWN TO THE NEXT 15 DECEMBER
-function updateTimer(){
- const now=new Date();
- let target=new Date(now.getFullYear(),11,15,0,0,0);
+const target = new Date("2026-12-15T00:00:00+05:30").getTime();
 
- if(now>=target){
-  target=new Date(now.getFullYear()+1,11,15,0,0,0);
- }
-
- const diff=target-now;
-
- const d=Math.floor(diff/86400000);
- const h=Math.floor(diff%86400000/3600000);
- const m=Math.floor(diff%3600000/60000);
- const s=Math.floor(diff%60000/1000);
-
- document.getElementById("days").textContent=String(d).padStart(2,"0");
- document.getElementById("hours").textContent=String(h).padStart(2,"0");
- document.getElementById("minutes").textContent=String(m).padStart(2,"0");
- document.getElementById("seconds").textContent=String(s).padStart(2,"0");
-
- document.getElementById("timer-message").textContent=
- "Waiting for 15 December "+target.getFullYear()+" ✨";
-}
-updateTimer();
-setInterval(updateTimer,1000);
-
-// RANDOM BIRTHDAY WISHES
-const wishes=[
- "May your smile always be brighter than the stars. ✨",
- "Your best chapter is still waiting to be written.",
- "May happiness find you wherever you go. 💛",
- "Never stop dreaming. Your future is full of possibilities.",
- "May every little wish become a beautiful reality.",
- "Keep shining. The world needs your light. 🌟",
- "A new year of life, a thousand new adventures!",
- "May your heart always find reasons to celebrate.",
- "You are one of a kind. Never forget that. ♡",
- "Wishing you laughter, success and endless happiness."
-];
-
-function randomWish(){
- const msg=wishes[Math.floor(Math.random()*wishes.length)];
- document.getElementById("randomMessage").textContent=msg;
- confetti(25);
-}
-
-// SURPRISE MODAL
-function openSurprise(){
- document.getElementById("modal").classList.add("show");
- confetti(90);
-}
-function closeSurprise(){
- document.getElementById("modal").classList.remove("show");
-}
-
-// BIRTHDAY CANDLE
-function blowCandles(){
- document.getElementById("flame").classList.add("off");
- document.getElementById("wishResult").textContent=
- "Your wish is on its way! May it come true. ✨";
- confetti(70);
-}
-
-// CONFETTI
-function confetti(amount){
- const colors=["#e8c78b","#d89aaa","#fff0d2","#b88b50","#f5c4d0"];
- for(let i=0;i<amount;i++){
-  const el=document.createElement("div");
-  el.className="confetti";
-  el.style.left=Math.random()*100+"vw";
-  el.style.background=colors[Math.floor(Math.random()*colors.length)];
-  el.style.animationDelay=Math.random()+"s";
-  document.body.appendChild(el);
-  setTimeout(()=>el.remove(),4000);
- }
-}
-
-// ORIGINAL SYNTHESIZED BIRTHDAY MELODY
-let audio=null;
-let musicTimer=null;
-let note=0;
-const melody=[
- 523,523,587,523,698,659,
- 523,523,587,523,784,698,
- 523,523,1047,880,698,659,587,
- 932,932,880,698,784,698
-];
-
-function playNote(freq){
- const osc=audio.createOscillator();
- const gain=audio.createGain();
- osc.type="sine";
- osc.frequency.value=freq;
- gain.gain.setValueAtTime(.001,audio.currentTime);
- gain.gain.exponentialRampToValueAtTime(.12,audio.currentTime+.03);
- gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.28);
- osc.connect(gain);
- gain.connect(audio.destination);
- osc.start();
- osc.stop(audio.currentTime+.3);
-}
-
-async function toggleMusic(){
- const btn=document.getElementById("musicBtn");
-
- if(musicTimer){
-  clearInterval(musicTimer);
-  musicTimer=null;
-  btn.textContent="♫ PLAY MUSIC";
+function updateCountdown(){
+ const now=Date.now();
+ let diff=target-now;
+ if(diff<=0){
+  document.getElementById("countdownMessage").textContent="It's Mamma's special day! Happy Birthday! 🎉";
+  ["days","hours","minutes","seconds"].forEach(id=>document.getElementById(id).textContent="00");
   return;
  }
+ const values={
+  days:Math.floor(diff/86400000),
+  hours:Math.floor(diff%86400000/3600000),
+  minutes:Math.floor(diff%3600000/60000),
+  seconds:Math.floor(diff%60000/1000)
+ };
+ Object.keys(values).forEach(id=>document.getElementById(id).textContent=String(values[id]).padStart(2,"0"));
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
 
- try{
-  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
-  if(audio.state==="suspended")await audio.resume();
+const photos=["assets/photo1.jpg","assets/photo2.jpg","assets/photo3.jpg","assets/photo4.jpg"];
+function showPhoto(i){
+ const lightbox=document.getElementById("lightbox");
+ document.getElementById("largePhoto").src=photos[i];
+ lightbox.style.display="flex";
+}
+function closePhoto(){document.getElementById("lightbox").style.display="none"}
 
-  playNote(melody[note]);
-  note=(note+1)%melody.length;
-
-  musicTimer=setInterval(()=>{
-   playNote(melody[note]);
-   note=(note+1)%melody.length;
-  },350);
-
-  btn.textContent="Ⅱ PAUSE MUSIC";
- }catch(e){
-  btn.textContent="MUSIC UNAVAILABLE";
+function answerYes(){
+ document.getElementById("answer").textContent="I love you too, Mamma! ❤️ You are the best!";
+ document.getElementById("noButton").style.display="none";
+ confetti(70);
+}
+function moveNo(){
+ const b=document.getElementById("noButton");
+ b.style.position="relative";
+ b.style.left=(Math.random()*100-50)+"px";
+ b.style.top=(Math.random()*50-25)+"px";
+ document.getElementById("answer").textContent="Hehe, try again! 😄";
+}
+function makeWish(){
+ document.querySelector(".cake").textContent="🎂✨";
+ document.getElementById("wishMessage").textContent="May all your wishes come true, Mamma! ❤️";
+ confetti(60);
+}
+function confetti(amount){
+ const symbols=["✨","💗","🎉","⭐","🌸"];
+ for(let i=0;i<amount;i++){
+  const s=document.createElement("div");
+  s.className="spark";
+  s.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  s.style.left=Math.random()*100+"vw";
+  s.style.animationDuration=(2+Math.random()*4)+"s";
+  s.style.fontSize=(12+Math.random()*18)+"px";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),6500);
  }
 }
+setInterval(()=>confetti(2),2500);
 </script>
 </body>
 </html>
-
